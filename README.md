@@ -40,7 +40,7 @@ initialized.
 | Track pageviews | `trackPageViews` – initial pageview and history changes in single page apps (default on) |
 | Track outbound links | `trackOutboundLinks` (default on) |
 | Track clicks on data-vmtrc elements | `trackDataAttributes` – event name from `data-vmtrc`, event data from `data-vmtrc-*` attributes (default on) |
-| Allow cookies | `allowCookies` (default off): without cookies, users are only recognized within a session |
+| Allow cookies | `allowCookies` – value such as a variable: `true`, `1`, `"true"`, `"granted"` or `"yes"` allow cookies. Empty (default): no cookies, users are only recognized within a session |
 | Masked paths | `maskPaths` – matching paths are replaced by the pattern, `*` matches one path segment, e.g. `/users/*` |
 | API host | `host` – own proxy as URL or as path on same domain (e.g. `/vmtrc`); default `https://hub.vemetric.com` |
 | Script URL | default `https://cdn.vemetric.com/main.js` – see below |
@@ -74,7 +74,13 @@ If consent is revoked:
 If consent is granted again on the same page, actions run again; if Vemetric was not initialized because of
 a revoke while loading, the template initializes it now.
 
-Without *Allow cookies*, Vemetric stores its IDs in sessionStorage only.
+### Cookieless and hybrid tracking
+
+Without cookies, Vemetric stores its IDs in sessionStorage only. For hybrid tracking, load Vemetric without
+consent check (or with a consent type of your choice) and fill *Allow cookies* with a variable that holds the
+cookie consent. The value is read once when Vemetric loads: if cookie consent is granted later on the same
+page, cookies are used from the next page load on. An identify action can allow cookies for its own call
+(see below).
 
 ## Actions
 
@@ -90,7 +96,8 @@ Actions run in this order, independent of their order in the tag:
 
 - Values from variables keep their type. *Unset* takes a comma separated list of keys.
 - *Allow cookies for identified user* sets `allowCookies` for this identify call only, even if cookies are not
-  allowed in initialization.
+  allowed in initialization. Like in initialization, it accepts a variable (`true`, `1`, `"true"`, `"granted"`
+  or `"yes"`).
 - `identify` completes asynchronously: events of the same tag are sent before the user is assigned, and
   `updateUser` calls during an identify are skipped by Vemetric. Use an identify tag before tags that rely on
   it. Avoid names or email addresses as identifier.

@@ -186,12 +186,12 @@ ___TEMPLATE_PARAMETERS___
             "help": "trackDataAttributes: event name from data-vmtrc, event data from data-vmtrc-* attributes."
           },
           {
-            "type": "CHECKBOX",
+            "type": "TEXT",
             "name": "allowCookies",
-            "checkboxText": "Allow cookies",
+            "displayName": "Allow cookies",
             "simpleValueType": true,
-            "defaultValue": false,
-            "help": "allowCookies: without cookies, users are only recognized within a session."
+            "valueHint": "{{Cookie Consent}}",
+            "help": "allowCookies: true for true, 1, \"true\", \"granted\" or \"yes\", e.g. from a variable. Empty: no cookies, users are only recognized within a session. Read once on load."
           },
           {
             "type": "SIMPLE_TABLE",
@@ -465,12 +465,12 @@ ___TEMPLATE_PARAMETERS___
         ]
       },
       {
-        "type": "CHECKBOX",
+        "type": "TEXT",
         "name": "identifyAllowCookies",
-        "checkboxText": "Allow cookies for identified user",
+        "displayName": "Allow cookies for identified user",
         "simpleValueType": true,
-        "defaultValue": false,
-        "help": "allowCookies for this identify call, even if cookies are not allowed in initialization.",
+        "valueHint": "{{Cookie Consent}}",
+        "help": "allowCookies for this identify call: true for true, 1, \"true\", \"granted\" or \"yes\". Applies even if cookies are not allowed in initialization.",
         "enablingConditions": [
           {
             "paramName": "userEnabled",
@@ -733,7 +733,8 @@ function isSet(value) {
   return str(value).trim() !== '';
 }
 
-function isTruthyConsent(value) {
+// For consent and cookie fields, usually filled with a variable.
+function isTruthy(value) {
   if (value === true || value === 1) return true;
   const s = str(value).trim().toLowerCase();
   return s === 'true' || s === 'granted' || s === '1' || s === 'yes';
@@ -822,7 +823,7 @@ function buildOptions() {
     trackPageViews: data.trackPageViews !== false,
     trackOutboundLinks: data.trackOutboundLinks !== false,
     trackDataAttributes: data.trackDataAttributes !== false,
-    allowCookies: data.allowCookies === true,
+    allowCookies: isTruthy(data.allowCookies),
     allowLocalhost: data.allowLocalhost === true
   };
   if (isSet(data.host)) options.host = str(data.host).trim();
@@ -903,7 +904,7 @@ function grantConsent(done) {
 
 function hasConsent() {
   if (data.consentMode === 'gcm') return isConsentGranted(data.gcmConsentType);
-  if (data.consentMode === 'manual') return isTruthyConsent(data.manualConsent);
+  if (data.consentMode === 'manual') return isTruthy(data.manualConsent);
   return true;
 }
 
@@ -975,7 +976,7 @@ function userAction() {
   }
   props.identifier = str(data.userIdentifier).trim();
   if (hasKeys(ud)) props.data = ud;
-  if (data.identifyAllowCookies) props.allowCookies = true;
+  if (isTruthy(data.identifyAllowCookies)) props.allowCookies = true;
   callVemetric('identify', [props]);
 }
 
@@ -1466,7 +1467,7 @@ scenarios:
     initData.trackPageViews = false;
     initData.trackOutboundLinks = false;
     initData.trackDataAttributes = false;
-    initData.allowCookies = true;
+    initData.allowCookies = 'granted';
     initData.allowLocalhost = true;
     initData.host = ' /vmtrc ';
     initData.maskPaths = [{path: '/users/*'}, {path: ' '}, {path: '/orders/*/items'}];
@@ -1478,6 +1479,16 @@ scenarios:
     assertThat(sdkInits).isEqualTo([{token: 'oylNWiM3OzVxmEqz', trackPageViews: false,
       trackOutboundLinks: false, trackDataAttributes: false, allowCookies: true, allowLocalhost: true,
       host: '/vmtrc', maskPaths: ['/users/*', '/orders/*/items']}]);
+- name: Cookie fields accept variable values
+  code: |-
+    initData.allowCookies = 'denied';
+    runCode(initData);
+    runCode({userEnabled: true, userAction: 'identify', userIdentifier: 'u-1', identifyAllowCookies: 'false'});
+    runCode({userEnabled: true, userAction: 'identify', userIdentifier: 'u-2', identifyAllowCookies: true});
+
+    assertThat(sdkInits[0].allowCookies).isEqualTo(false);
+    assertThat(calls).isEqualTo([['identify', {identifier: 'u-1'}],
+      ['identify', {identifier: 'u-2', allowCookies: true}]]);
 - name: Script load error fails tag
   code: |-
     mock('injectScript', function (url, onSuccess, onFailure) {
@@ -1542,7 +1553,7 @@ scenarios:
     runCode({userEnabled: true, userAction: 'identify', userIdentifier: 'u-1', userDisplayName: 'Max',
       userAvatarUrl: 'https://example.com/a.png', userSet: [{key: 'plan', value: 'pro'}],
       userSetOnce: [{key: 'firstSeen', value: '2026-12-06'}], userUnset: 'trial, , coupon',
-      identifyAllowCookies: true});
+      identifyAllowCookies: '1'});
 
     assertThat(calls).isEqualTo([['identify', {displayName: 'Max', avatarUrl: 'https://example.com/a.png',
       identifier: 'u-1', data: {set: {plan: 'pro'}, setOnce: {firstSeen: '2026-12-06'},
@@ -1690,7 +1701,7 @@ setup: |-
     trackPageViews: true,
     trackOutboundLinks: true,
     trackDataAttributes: true,
-    allowCookies: false,
+    allowCookies: '',
     allowLocalhost: false
   };
 
