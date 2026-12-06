@@ -19,7 +19,8 @@ ___INFO___
   ],
   "brand": {
     "id": "mbaersch",
-    "displayName": "mbaersch"
+    "displayName": "mbaersch",
+    "thumbnail": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEUAAACRavughv57d/6eY/yMYvmklf+RbPsAAP9/OP+ghv+hhv//AP////9+SfZ9SPas3OxtAAAAEHRSTlMA/fwGDl0VoAEDZKMBAaLlmkeJLQAAAxxJREFUeNqVlU9sFFUcxz8zb3a6Q7pkNwa9iIFHLIYCHVJjCLWwwJmzJ8oGDZLiAbiYYII1MehBzB48GENig0c9KJC0nNgEwq062IPlAA4acYgIIzTdle3uepiZ3ffebkl8l3lvft98f3/e7/d9MGCJMs9d5xDHhp9jH8e9OOqubRdMX5LbRHa0+hEn5sC50+rijXX+1Tngs1+i9Gxr1oPwTR2gURzkvbCbCgVXSikrtQH2jyscEwHBV1KOijWyk7MOcFSO9GeZf4c9l6QcLZcRXNwS9CXvMy2llHLEreG7fSHc9J1vZbJmgYpisgDGF9wLM+kPb0MciAW/C7CBtxemv8vs1O8vzrR8g+HEnOrv7JZJ3cXi0vtaQF6uqvSDgxh/WY+43tyonGxaP5o550Y0AO/NGICO3h4Ub8c6oB13NMBfD4wGPD8UaC50SqCBHsO6Zwbgy01GqcunT2p1WGrpDDT0IJuqHQuofRQqEKu9KTAYDt7UGPS5swHR1soUz5ou8h98rvx58ddnYj/23wAL6XX7B75Wru/UGZXBASj+pBbaFvbpdLs4nzAUbiiBHakt7s3SGIsDG2DldYUh4HA2d87TIHGh3cb1VnFXup0Is/H393dTcx5hFbJtqzvdYa8MXlczJnZ09WH+h0wOmJJvNZODc+vPLE3GnXUZIIyDzVkEQU9AznZdPKyRtINzOehp1HCj0BfjvjDoSdDyaqXX0UIlyESs/G+ax1T93XYEMDkUqSJWzjom5PuiSpAxXP8jl2yKn87fAph8KdSEVKSRuU+aFADn8aquk61r6beZcE68iaG0Y1YIYF+ZuhuB8/NdExBZEcDefPQghEk3MsXcS8R3LP7iUHqNJmB1GHAfWtZwt4iamIsOQPscNjhXjekGWN5eAdofbt8DE5/QD+B4CBxuVIo4V08OAkQxEOxerukEyoAMlUqlC16u9II3+C1zcqXSBk+sL/lVzNlM3gMrj72y1fptpb7Gc1i9Vwr96j2DQFn+rn/yVe93M4Leq7e0fudrcWfj1jVfXI9XvAHvaI+hI97oQIv/u/4Dh9Phi21CY0UAAAAASUVORK5CYII="
   },
   "description": "Unofficial Vemetric tag: loads Vemetric with optional consent check and tracking options. Uses Vemetric API (identify, update / reset user, pageview, events with user data).",
   "containerContexts": [
@@ -1750,4 +1751,5 @@ setup: |-
 
 ___NOTES___
 
-Source: https://github.com/mbaersch/vemetric-tag
+Created on 06.12.2026, 23:44:42
+
