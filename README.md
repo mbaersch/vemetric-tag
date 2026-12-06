@@ -9,6 +9,8 @@ analytics. It replaces Custom HTML snippets:
 
 This template is not affiliated with or supported by Vemetric.
 
+![Template Status](https://img.shields.io/badge/Community%20Template%20Gallery%20Status-submitted-orange) ![Repo Size](https://img.shields.io/github/repo-size/mbaersch/vemetric-tag) ![License](https://img.shields.io/github/license/mbaersch/vemetric-tag)
+
 ## Setup
 
 1. Import `template.tpl` in GTM under *Templates → Tag Templates → New → ⋮ → Import*.
