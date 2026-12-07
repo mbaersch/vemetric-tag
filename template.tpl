@@ -281,206 +281,179 @@ ___TEMPLATE_PARAMETERS___
         "help": "vemetric.identify / updateUser / resetUser"
       },
       {
-        "type": "RADIO",
-        "name": "userAction",
-        "displayName": "Action",
-        "radioItems": [
+        "type": "GROUP",
+        "name": "grpUser",
+        "displayName": "",
+        "groupStyle": "NO_ZIPPY",
+        "subParams": [
           {
-            "value": "identify",
-            "displayValue": "Identify"
+            "type": "RADIO",
+            "name": "userAction",
+            "displayName": "Action",
+            "radioItems": [
+              {
+                "value": "identify",
+                "displayValue": "Identify"
+              },
+              {
+                "value": "update",
+                "displayValue": "Update user data"
+              },
+              {
+                "value": "reset",
+                "displayValue": "Reset user (logout)"
+              }
+            ],
+            "simpleValueType": true,
+            "defaultValue": "identify"
           },
           {
-            "value": "update",
-            "displayValue": "Update user data"
-          },
-          {
-            "value": "reset",
-            "displayValue": "Reset user (logout)"
-          }
-        ],
-        "simpleValueType": true,
-        "defaultValue": "identify",
-        "enablingConditions": [
-          {
-            "paramName": "userEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "TEXT",
-        "name": "userIdentifier",
-        "displayName": "Identifier",
-        "simpleValueType": true,
-        "valueHint": "{{User ID}}",
-        "help": "Unique user ID. Avoid names or email addresses.",
-        "valueValidators": [
-          {
-            "type": "NON_EMPTY"
-          }
-        ],
-        "enablingConditions": [
-          {
-            "paramName": "userEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          },
-          {
-            "paramName": "userAction",
-            "paramValue": "identify",
-            "type": "EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "TEXT",
-        "name": "userDisplayName",
-        "displayName": "Display name",
-        "simpleValueType": true,
-        "help": "Shown in Vemetric user list.",
-        "enablingConditions": [
-          {
-            "paramName": "userEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          },
-          {
-            "paramName": "userAction",
-            "paramValue": "reset",
-            "type": "NOT_EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "TEXT",
-        "name": "userAvatarUrl",
-        "displayName": "Avatar URL",
-        "simpleValueType": true,
-        "valueHint": "https://example.com/avatar.png",
-        "enablingConditions": [
-          {
-            "paramName": "userEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          },
-          {
-            "paramName": "userAction",
-            "paramValue": "reset",
-            "type": "NOT_EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "SIMPLE_TABLE",
-        "name": "userSet",
-        "displayName": "Set user data",
-        "simpleTableColumns": [
-          {
-            "defaultValue": "",
-            "displayName": "Key",
-            "name": "key",
             "type": "TEXT",
+            "name": "userIdentifier",
+            "displayName": "Identifier",
+            "simpleValueType": true,
+            "valueHint": "{{User ID}}",
+            "help": "Unique user ID. Avoid names or email addresses.",
             "valueValidators": [
               {
                 "type": "NON_EMPTY"
               }
-            ]
-          },
-          {
-            "defaultValue": "",
-            "displayName": "Value",
-            "name": "value",
-            "type": "TEXT"
-          }
-        ],
-        "newRowButtonText": "Add property",
-        "enablingConditions": [
-          {
-            "paramName": "userEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          },
-          {
-            "paramName": "userAction",
-            "paramValue": "reset",
-            "type": "NOT_EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "SIMPLE_TABLE",
-        "name": "userSetOnce",
-        "displayName": "Set user data once (keeps existing values)",
-        "simpleTableColumns": [
-          {
-            "defaultValue": "",
-            "displayName": "Key",
-            "name": "key",
-            "type": "TEXT",
-            "valueValidators": [
+            ],
+            "enablingConditions": [
               {
-                "type": "NON_EMPTY"
+                "paramName": "userAction",
+                "paramValue": "identify",
+                "type": "EQUALS"
               }
             ]
           },
           {
-            "defaultValue": "",
-            "displayName": "Value",
-            "name": "value",
-            "type": "TEXT"
+            "type": "TEXT",
+            "name": "identifyAllowCookies",
+            "displayName": "Allow cookies for identified user",
+            "simpleValueType": true,
+            "valueHint": "{{Cookie Consent}}",
+            "help": "allowCookies for this identify call: true for true, 1, \"true\", \"granted\" or \"yes\". Applies even if cookies are not allowed in initialization.",
+            "enablingConditions": [
+              {
+                "paramName": "userAction",
+                "paramValue": "identify",
+                "type": "EQUALS"
+              }
+            ]
+          },
+          {
+            "type": "TEXT",
+            "name": "userDisplayName",
+            "displayName": "Display name",
+            "simpleValueType": true,
+            "help": "Shown in Vemetric user list.",
+            "enablingConditions": [
+              {
+                "paramName": "userAction",
+                "paramValue": "reset",
+                "type": "NOT_EQUALS"
+              }
+            ]
+          },
+          {
+            "type": "TEXT",
+            "name": "userAvatarUrl",
+            "displayName": "Avatar URL",
+            "simpleValueType": true,
+            "valueHint": "https://example.com/avatar.png",
+            "enablingConditions": [
+              {
+                "paramName": "userAction",
+                "paramValue": "reset",
+                "type": "NOT_EQUALS"
+              }
+            ]
+          },
+          {
+            "type": "SIMPLE_TABLE",
+            "name": "userSet",
+            "displayName": "Set user data",
+            "simpleTableColumns": [
+              {
+                "defaultValue": "",
+                "displayName": "Key",
+                "name": "key",
+                "type": "TEXT",
+                "valueValidators": [
+                  {
+                    "type": "NON_EMPTY"
+                  }
+                ]
+              },
+              {
+                "defaultValue": "",
+                "displayName": "Value",
+                "name": "value",
+                "type": "TEXT"
+              }
+            ],
+            "newRowButtonText": "Add property",
+            "enablingConditions": [
+              {
+                "paramName": "userAction",
+                "paramValue": "reset",
+                "type": "NOT_EQUALS"
+              }
+            ]
+          },
+          {
+            "type": "SIMPLE_TABLE",
+            "name": "userSetOnce",
+            "displayName": "Set user data once (keeps existing values)",
+            "simpleTableColumns": [
+              {
+                "defaultValue": "",
+                "displayName": "Key",
+                "name": "key",
+                "type": "TEXT",
+                "valueValidators": [
+                  {
+                    "type": "NON_EMPTY"
+                  }
+                ]
+              },
+              {
+                "defaultValue": "",
+                "displayName": "Value",
+                "name": "value",
+                "type": "TEXT"
+              }
+            ],
+            "newRowButtonText": "Add property",
+            "enablingConditions": [
+              {
+                "paramName": "userAction",
+                "paramValue": "reset",
+                "type": "NOT_EQUALS"
+              }
+            ]
+          },
+          {
+            "type": "TEXT",
+            "name": "userUnset",
+            "displayName": "Unset user data",
+            "simpleValueType": true,
+            "valueHint": "plan, company",
+            "help": "Keys to remove, comma separated.",
+            "enablingConditions": [
+              {
+                "paramName": "userAction",
+                "paramValue": "reset",
+                "type": "NOT_EQUALS"
+              }
+            ]
           }
         ],
-        "newRowButtonText": "Add property",
         "enablingConditions": [
           {
             "paramName": "userEnabled",
             "paramValue": true,
-            "type": "EQUALS"
-          },
-          {
-            "paramName": "userAction",
-            "paramValue": "reset",
-            "type": "NOT_EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "TEXT",
-        "name": "userUnset",
-        "displayName": "Unset user data",
-        "simpleValueType": true,
-        "valueHint": "plan, company",
-        "help": "Keys to remove, comma separated.",
-        "enablingConditions": [
-          {
-            "paramName": "userEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          },
-          {
-            "paramName": "userAction",
-            "paramValue": "reset",
-            "type": "NOT_EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "TEXT",
-        "name": "identifyAllowCookies",
-        "displayName": "Allow cookies for identified user",
-        "simpleValueType": true,
-        "valueHint": "{{Cookie Consent}}",
-        "help": "allowCookies for this identify call: true for true, 1, \"true\", \"granted\" or \"yes\". Applies even if cookies are not allowed in initialization.",
-        "enablingConditions": [
-          {
-            "paramName": "userEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          },
-          {
-            "paramName": "userAction",
-            "paramValue": "identify",
             "type": "EQUALS"
           }
         ]
@@ -568,109 +541,102 @@ ___TEMPLATE_PARAMETERS___
         ]
       },
       {
-        "type": "CHECKBOX",
-        "name": "eventUserDataEnabled",
-        "checkboxText": "Update user data with event",
-        "simpleValueType": true,
-        "defaultValue": false,
-        "help": "userData of trackEvent",
-        "enablingConditions": [
+        "type": "GROUP",
+        "name": "grpEventUserData",
+        "displayName": "",
+        "groupStyle": "NO_ZIPPY",
+        "subParams": [
           {
-            "paramName": "eventEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "SIMPLE_TABLE",
-        "name": "eventUserSet",
-        "displayName": "Set user data",
-        "simpleTableColumns": [
+            "type": "CHECKBOX",
+            "name": "eventUserDataEnabled",
+            "checkboxText": "Update user data with event",
+            "simpleValueType": true,
+            "defaultValue": false,
+            "help": "userData of trackEvent"
+          },
           {
-            "defaultValue": "",
-            "displayName": "Key",
-            "name": "key",
-            "type": "TEXT",
-            "valueValidators": [
+            "type": "SIMPLE_TABLE",
+            "name": "eventUserSet",
+            "displayName": "Set user data",
+            "simpleTableColumns": [
               {
-                "type": "NON_EMPTY"
+                "defaultValue": "",
+                "displayName": "Key",
+                "name": "key",
+                "type": "TEXT",
+                "valueValidators": [
+                  {
+                    "type": "NON_EMPTY"
+                  }
+                ]
+              },
+              {
+                "defaultValue": "",
+                "displayName": "Value",
+                "name": "value",
+                "type": "TEXT"
+              }
+            ],
+            "newRowButtonText": "Add property",
+            "enablingConditions": [
+              {
+                "paramName": "eventUserDataEnabled",
+                "paramValue": true,
+                "type": "EQUALS"
               }
             ]
           },
           {
-            "defaultValue": "",
-            "displayName": "Value",
-            "name": "value",
-            "type": "TEXT"
-          }
-        ],
-        "newRowButtonText": "Add property",
-        "enablingConditions": [
-          {
-            "paramName": "eventEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          },
-          {
-            "paramName": "eventUserDataEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "SIMPLE_TABLE",
-        "name": "eventUserSetOnce",
-        "displayName": "Set user data once (keeps existing values)",
-        "simpleTableColumns": [
-          {
-            "defaultValue": "",
-            "displayName": "Key",
-            "name": "key",
-            "type": "TEXT",
-            "valueValidators": [
+            "type": "SIMPLE_TABLE",
+            "name": "eventUserSetOnce",
+            "displayName": "Set user data once (keeps existing values)",
+            "simpleTableColumns": [
               {
-                "type": "NON_EMPTY"
+                "defaultValue": "",
+                "displayName": "Key",
+                "name": "key",
+                "type": "TEXT",
+                "valueValidators": [
+                  {
+                    "type": "NON_EMPTY"
+                  }
+                ]
+              },
+              {
+                "defaultValue": "",
+                "displayName": "Value",
+                "name": "value",
+                "type": "TEXT"
+              }
+            ],
+            "newRowButtonText": "Add property",
+            "enablingConditions": [
+              {
+                "paramName": "eventUserDataEnabled",
+                "paramValue": true,
+                "type": "EQUALS"
               }
             ]
           },
           {
-            "defaultValue": "",
-            "displayName": "Value",
-            "name": "value",
-            "type": "TEXT"
+            "type": "TEXT",
+            "name": "eventUserUnset",
+            "displayName": "Unset user data",
+            "simpleValueType": true,
+            "valueHint": "plan, company",
+            "help": "Keys to remove, comma separated.",
+            "enablingConditions": [
+              {
+                "paramName": "eventUserDataEnabled",
+                "paramValue": true,
+                "type": "EQUALS"
+              }
+            ]
           }
         ],
-        "newRowButtonText": "Add property",
         "enablingConditions": [
           {
             "paramName": "eventEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          },
-          {
-            "paramName": "eventUserDataEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "TEXT",
-        "name": "eventUserUnset",
-        "displayName": "Unset user data",
-        "simpleValueType": true,
-        "valueHint": "plan, company",
-        "help": "Keys to remove, comma separated.",
-        "enablingConditions": [
-          {
-            "paramName": "eventEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          },
-          {
-            "paramName": "eventUserDataEnabled",
             "paramValue": true,
             "type": "EQUALS"
           }
@@ -1751,5 +1717,6 @@ setup: |-
 
 ___NOTES___
 
-Created on 06.12.2026, 23:44:42
+Created on 07.12.2026, 23:04:30
+
 
