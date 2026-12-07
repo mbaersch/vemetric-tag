@@ -7,6 +7,10 @@ analytics. It replaces Custom HTML snippets:
 - **Actions** – identify / update / reset user, pageviews and custom events with user data via the
   [Vemetric JavaScript SDK](https://vemetric.com/docs/sdks/javascript)
 
+Companion for server-side GTM: [Vemetric (unofficial) – Server-side](https://github.com/mbaersch/vemetric-tag-server).
+Tracks events with visitor IP address and user agent, identifies and updates users from the server, also
+without any browser tracking.
+
 This template is not affiliated with or supported by Vemetric.
 
 ![Template Status](https://img.shields.io/badge/Community%20Template%20Gallery%20Status-submitted-orange) ![Repo Size](https://img.shields.io/github/repo-size/mbaersch/vemetric-tag) ![License](https://img.shields.io/github/license/mbaersch/vemetric-tag)
