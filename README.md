@@ -13,7 +13,7 @@ without any browser tracking.
 
 This template is not affiliated with or supported by Vemetric.
 
-![Template Status](https://img.shields.io/badge/Community%20Template%20Gallery%20Status-submitted-orange) ![Repo Size](https://img.shields.io/github/repo-size/mbaersch/vemetric-tag) ![License](https://img.shields.io/github/license/mbaersch/vemetric-tag)
+[![Template Status](https://img.shields.io/badge/Community%20Template%20Gallery%20Status-published-green)](https://tagmanager.google.com/gallery/#/owners/mbaersch/templates/vemetric-tag) ![Repo Size](https://img.shields.io/github/repo-size/mbaersch/vemetric-tag) ![License](https://img.shields.io/github/license/mbaersch/vemetric-tag)
 
 ## Setup
 
